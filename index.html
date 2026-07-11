@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第六章-第七章｜光谱法整理（理解+背诵版）</title>
+  <style>
+    :root{
+      --text:#222;
+      --muted:#666;
+      --line:#e8e8e8;
+      --hl:#f2f2f2;
+      --note:#f6f7f8;
+    }
+    body{
+      margin:0;
+      background:#fff;
+      color:var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   "PingFang SC","Hiragino Sans GB","Microsoft YaHei", Arial, sans-serif;
+      line-height:1.75;
+      font-size:16px;
+    }
+
+    /* 居中 + 左对齐 + 整体右移 52px */
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 56px 52px;
+      text-align: left;
+    }
+
+    /* 禁止斜体（双保险） */
+    em,i{ font-style: normal; }
+
+    .chapter{
+      padding: 6px 0 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 26px;
+    }
+    .chapter:last-child{ border-bottom: 0; margin-bottom: 0; }
+
+    .chapter h1{
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .note{
+      background: var(--note);
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      margin: 10px 0 18px;
+    }
+    .note strong{ color: var(--text); }
+
+    /* 第1级标题：一、二、三……（不做“标记列分离”） */
+    .lvl1-title{
+      margin: 18px 0 10px;
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    /* 段落基础 */
+    .p{ margin: 6px 0; }
+
+    /* 层级缩进：层级越深，开头空位越多（空位在“排序等级”之前） */
+    .lvl2{ margin-left: 24px; }
+    .lvl3{ margin-left: 52px; }
+    .lvl4{ margin-left: 80px; }
+    .dash{ margin-left: 80px; }
+
+    /* 悬挂缩进：让“排序等级 + 文字”连在一起，但换行后更整齐 */
+    .hang2{ padding-left: 3.9em; text-indent: -3.9em; }
+    .hang3{ padding-left: 2.9em; text-indent: -2.9em; }
+    .hang4{ padding-left: 2.9em; text-indent: -2.9em; }
+    .hangD{ padding-left: 1.2em; text-indent: -1.2em; }
+
+    .hl{
+      background: var(--hl);
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+    .muted{ color: var(--muted); }
+
+    .formula{
+      background: var(--hl);
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin: 8px 0 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 14px;
+      overflow-x:auto;
+    }
+
+    /* 选择题：A/B/C/D 自带序号，保持原样，不额外加（1）①等 */
+    .options{
+      margin: 6px 0 0;
+      margin-left: 28px; /* 题干下略缩进 */
+    }
+    .opt{
+      margin: 4px 0;
+      padding-left: 2.2em;
+      text-indent: -2.2em; /* A. 与文字连在一起，但换行后对齐 */
+    }
+    .qa{
+      margin-left: 28px;
+      margin-top: 6px;
+    }
+    .qa strong{ font-weight: 900; }
+
+    .sep{ height: 10px; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- 第六章 -->
+    <section class="chapter">
+      <h1>第六章｜紫外-可见吸收光谱法（理解+背诵版｜按指定排序等级输出）</h1>
+
+      <div class="note">
+        <div>排序等级：<strong>一、二、三…… →（1）（2）…… →①②③…… →a. b. c. →-</strong></div>
+        <div>说明：以本章资料为主，并并入 <span class="hl">Lambert–Beer（朗伯-比尔）</span> 公式与透过率/吸光度口径（统一记法）。</div>
+      </div>
+
+      <div class="lvl1-title">一、需掌握</div>
+
+      <div class="p lvl2 hang2">（1）<strong>紫外-可见吸收光谱特点</strong></div>
+      <div class="p lvl3 hang3">① 本质：紫外-可见吸收光谱属于<strong>电子光谱</strong>，由分子<strong>价电子能级跃迁</strong>产生。</div>
+      <div class="p lvl3 hang3">② 检测波长范围：<strong>190～800 nm</strong>。</div>
+      <div class="p lvl3 hang3">③ 核心优势：</div>
+      <div class="p lvl4 hang4">a. 灵敏度高（检测限约 <strong>10<sup>-5</sup>～10<sup>-6</sup> mol/L</strong>）。</div>
+      <div class="p lvl4 hang4">b. 准确度较好（相对误差约 <strong>1%～5%</strong>）。</div>
+      <div class="p lvl4 hang4">c. 选择性强、操作简便、适用范围广。</div>
+      <div class="p lvl3 hang3">④ 局限性：主要反映分子中<strong>生色团、助色团</strong>的结构特征；完整分子定性能力弱于红外光谱。</div>
+
+      <div class="sep"></div>
+
+      <div class="p lvl2 hang2">（2）<strong>影响紫外-可见吸收光谱的因素</strong></div>
+      <div class="p lvl3 hang3">① <strong>共轭效应</strong>：</div>
+      <div class="p lvl4 hang4">a. 共轭体系延长 → π电子离域性增强 → 跃迁能级差减小。</div>
+      <div class="p lvl4 hang4">b. 结果：吸收峰<strong>红移</strong>，吸收强度<strong>增大</strong>；共轭双键越多效应越显著。</div>
+
+      <div class="p lvl3 hang3">② <strong>空间位阻效应</strong>：</div>
+      <div class="p lvl4 hang4">a. 基团排斥破坏共平面性 → 共轭程度下降。</div>
+      <div class="p lvl4 hang4">b. 结果：吸收峰<strong>蓝移</strong>，强度<strong>减弱</strong>。</div>
+      <div class="p lvl4 hang4">c. 反式异构体共轭性优于顺式 → <strong>λ<sub>max</sub>、ε更大</strong>。</div>
+
+      <div class="p lvl3 hang3">③ <strong>溶剂效应</strong>：</div>
+      <div class="p lvl4 hang4">a. π→π* 跃迁：极性溶剂更稳定激发态 → 能级差缩小 → 吸收<strong>红移</strong>。</div>
+      <div class="p lvl4 hang4">b. n→π* 跃迁：极性溶剂更稳定基态孤对电子 → 能级差增大 → 吸收<strong>蓝移</strong>。</div>
+      <div class="p lvl4 hang4">c. 溶剂极性增大 → 光谱精细结构消失，谱带变宽、变平滑。</div>
+
+      <div class="p lvl3 hang3">④ <strong>溶液 pH</strong>：改变酸/碱性基团解离状态，影响共轭体系长度。</div>
+      <div class="p lvl4 hang4">a. 苯酚碱化：<strong>红移</strong>。</div>
+      <div class="p lvl4 hang4">b. 苯胺酸化：<strong>蓝移</strong>。</div>
+
+      <div class="sep"></div>
+
+      <div class="p lvl2 hang2">（3）<strong>常用术语：生色团与助色团</strong></div>
+      <div class="p lvl3 hang3">① <strong>生色团</strong>（chromophore）：分子中含π键的不饱和基团，可产生 π→π* 或 n→π* 跃迁。</div>
+      <div class="p lvl4 hang4">a. 典型基团：C=C、C=O、-NO<sub>2</sub>、-N=N-、-C≡N。</div>
+
+      <div class="p lvl3 hang3">② <strong>助色团</strong>（auxochrome）：本身无紫外吸收，含孤对电子；与生色团相连形成 p-π 共轭，使吸收峰红移、强度增大。</div>
+      <div class="p lvl4 hang4">a. 典型基团：-OH、-NH<sub>2</sub>、-OR、-SH、卤素原子。</div>
+
+      <div class="p lvl3 hang3">③ <strong>助色能力顺序</strong>：</div>
+      <div class="formula lvl3">
+        -N(CH<sub>3</sub>)<sub>2</sub> &gt; -NH<sub>2</sub> &gt; -OH &gt; -OCH<sub>3</sub> &gt; -Br &gt; -Cl
+      </div>
+
+      <div class="lvl1-title">二、需熟悉</div>
+
+      <div class="p lvl2 hang2">（1）<strong>紫外-可见分光光度计</strong></div>
+      <div class="p lvl3 hang3">① 核心结构：光源 → 单色器 → 吸收池 → 检测器 → 数据处理系统。</div>
+      <div class="p lvl3 hang3">② <strong>光源</strong>：</div>
+      <div class="p lvl4 hang4">a. 氘灯：190～360 nm（紫外）。</div>
+      <div class="p lvl4 hang4">b. 钨灯/卤钨灯：350～900 nm（可见）。</div>
+      <div class="p lvl3 hang3">③ <strong>吸收池</strong>：</div>
+      <div class="p lvl4 hang4">a. 石英池：紫外-可见全波段。</div>
+      <div class="p lvl4 hang4">b. 玻璃池：仅可见光区。</div>
+      <div class="p lvl3 hang3">④ <strong>检测器</strong>：</div>
+      <div class="p lvl4 hang4">a. 光电倍增管（PMT）：高灵敏度。</div>
+      <div class="p lvl4 hang4">b. 光电二极管阵列（PDA）：快速全波段扫描。</div>
+      <div class="p lvl3 hang3">⑤ <strong>常见类型</strong>：</div>
+      <div class="p lvl4 hang4">a. 单光束型：定量检测。</div>
+      <div class="p lvl4 hang4">b. 双光束型：光谱扫描，自动扣空白。</div>
+      <div class="p lvl4 hang4">c. 二极管阵列型：快速全谱检测。</div>
+
+      <div class="sep"></div>
+
+      <div class="p lvl2 hang2">（2）<strong>朗伯-比尔定律（Lambert–Beer）</strong></div>
+      <div class="p lvl3 hang3">① <strong>核心公式（常用形式）</strong>：</div>
+      <div class="formula lvl3">A = lg(I<sub>0</sub>/I) = εbc</div>
+
+      <div class="p lvl3 hang3">② <strong>参数含义</strong>：</div>
+      <div class="p lvl4 hang4">a. A：吸光度（无量纲）。</div>
+      <div class="p lvl4 hang4">b. ε：摩尔吸光系数（物质特征常数，反映检测灵敏度）。</div>
+      <div class="p lvl4 hang4">c. b：液层光程（cm）。</div>
+      <div class="p lvl4 hang4">d. c：浓度（mol/L）。</div>
+
+      <div class="p lvl3 hang3">③ <strong>适用前提</strong>：平行单色光；均匀非散射的稀溶液。</div>
+
+      <div class="p lvl3 hang3">④ <strong>偏离线性原因（四类）</strong>：</div>
+      <div class="p lvl4 hang4">a. 光学因素：入射光非理想单色光（窄波段复合光）。</div>
+      <div class="p lvl4 hang4">b. 物理因素：溶液不均一（胶体/悬浊液）产生散射。</div>
+      <div class="p lvl4 hang4">c. 化学因素：解离/缔合/络合/互变异构等导致吸光物种浓度与总浓度不成正比。</div>
+      <div class="p lvl4 hang4">d. 浓度因素：浓度过高（通常 &gt;0.01 mol/L）分子间相互作用增强，改变吸光能力。</div>
+
+      <div class="p dash hangD">- 备注（口径统一）：透过率/吸光度可记为 <span class="hl">T = I<sub>t</sub>/I<sub>0</sub></span>，<span class="hl">A = lg(1/T) = lg(I<sub>0</sub>/I<sub>t</sub>)</span>；其中 <strong>I<sub>t</sub></strong> 与上式中的 <strong>I</strong> 同义（透射光强）。</div>
+
+      <div class="sep"></div>
+
+      <div class="p lvl2 hang2">（3）<strong>电子跃迁类型与吸收带</strong></div>
+      <div class="p lvl3 hang3">① <strong>跃迁能量由高到低</strong>：</div>
+      <div class="formula lvl3">σ→σ* &gt; n→σ* &gt; π→π* &gt; n→π*</div>
+
+      <div class="p lvl3 hang3">② <strong>各类跃迁（按要点）</strong>：</div>
+      <div class="p lvl4 hang4">a. σ→σ*：饱和烃单键跃迁，波长 &lt;150 nm，常规仪器难测。</div>
+      <div class="p lvl4 hang4">b. n→σ*：含杂原子饱和基团跃迁，150～250 nm，弱吸收。</div>
+      <div class="p lvl4 hang4">c. π→π*：不饱和键跃迁；共轭体系红移至200～400 nm，强吸收（ε &gt; 10<sup>4</sup>）。</div>
+      <div class="p lvl4 hang4">d. n→π*：含杂原子不饱和基团跃迁，200～400 nm，弱吸收（ε = 10～100）。</div>
+
+      <div class="p lvl3 hang3">③ <strong>四类吸收带（背：跃迁类型+强弱+溶剂效应/范围）</strong>：</div>
+      <div class="p lvl4 hang4">a. R带：n→π*，弱吸收、长波长；极性溶剂中蓝移。</div>
+      <div class="p lvl4 hang4">b. K带：共轭体系π→π*，强吸收；极性溶剂中红移。</div>
+      <div class="p lvl4 hang4">c. B带：芳香族特征吸收，230～270 nm；非极性溶剂下有精细结构。</div>
+      <div class="p lvl4 hang4">d. E带：苯环共轭π→π*，E<sub>1</sub>～180 nm、E<sub>2</sub>～200 nm，强吸收。</div>
+
+      <div class="lvl1-title">三、典型例题（含答案解析）</div>
+
+      <div class="p lvl2 hang2">（1）<strong>选择题</strong></div>
+
+      <div class="p lvl3 hang3">
+        ① 下列基团中，属于助色团的是（  ）
+        <div class="options">
+          <div class="opt">A. C=O</div>
+          <div class="opt">B. -NH<sub>2</sub></div>
+          <div class="opt">C. C=C</div>
+          <div class="opt">D. -NO<sub>2</sub></div>
+        </div>
+        <div class="qa">答案：<strong>B</strong></div>
+        <div class="qa">解析：-NH<sub>2</sub> 含孤对电子，本身无紫外特征吸收，与生色团共轭可产生红移增色效应，属于助色团；A、C、D 均为含π键的生色团。</div>
+      </div>
+
+      <div class="p lvl3 hang3">
+        ② 溶剂极性增大时，n→π* 跃迁的吸收峰将（  ）
+        <div class="options">
+          <div class="opt">A. 红移</div>
+          <div class="opt">B. 蓝移</div>
+          <div class="opt">C. 不变</div>
+          <div class="opt">D. 无法判断</div>
+        </div>
+        <div class="qa">答案：<strong>B</strong></div>
+        <div class="qa">解析：极性溶剂通过氢键稳定基态的 n 电子，使基态能级降低更多，跃迁能级差增大，吸收峰蓝移。</div>
+      </div>
+
+      <div class="p lvl3 hang3">
+        ③ 朗伯-比尔定律中，反映物质对光吸收能力的特征常数是（  ）
+        <div class="options">
+          <div class="opt">A. 吸光度A</div>
+          <div class="opt">B. 液层厚度b</div>
+          <div class="opt">C. 摩尔吸光系数ε</div>
+          <div class="opt">D. 浓度c</div>
+        </div>
+        <div class="qa">答案：<strong>C</strong></div>
+        <div class="qa">解析：ε 是物质固有属性，ε 越大表示对该波长光吸收能力越强，检测灵敏度越高。</div>
+      </div>
+
+      <div class="p lvl3 hang3">
+        ④ 苯环的特征吸收带，在非极性溶剂中呈现精细结构的是（  ）
+        <div class="options">
+          <div class="opt">A. R带</div>
+          <div class="opt">B. K带</div>
+          <div class="opt">C. B带</div>
+          <div class="opt">D. E带</div>
+        </div>
+        <div class="qa">答案：<strong>C</strong></div>
+        <div class="qa">解析：B带为芳香族特征吸收带，非极性溶剂中精细结构明显，极性溶剂中精细结构消失。</div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="p lvl2 hang2">（2）<strong>简答题</strong></div>
+
+      <div class="p lvl3 hang3">① 简述引起朗伯-比尔定律偏离的主要原因。<br/><strong>参考答案：</strong></div>
+      <div class="p lvl4 hang4">a. 光学因素：入射光为窄波段复合光而非理想单色光，不同波长 ε 不同导致偏离线性；</div>
+      <div class="p lvl4 hang4">b. 物理因素：溶液为胶体/悬浊液等非均相体系产生散射，使表观吸光度偏大；</div>
+      <div class="p lvl4 hang4">c. 化学因素：溶质发生解离、缔合、络合、互变异构等，使吸光物种浓度与总浓度不成正比；</div>
+      <div class="p lvl4 hang4">d. 浓度因素：浓度过高（通常 &gt;0.01 mol/L）分子间相互作用增强，改变吸光能力导致偏离。</div>
+
+      <div class="p lvl3 hang3">
+        ② 简述生色团与助色团的定义与区别。<br/>
+        <strong>参考答案：</strong><br/>
+        生色团：分子中含π键的不饱和基团，自身可产生 π→π* 或 n→π* 跃迁并在 UV-Vis 区产生特征吸收；<br/>
+        助色团：本身无 UV-Vis 特征吸收的饱和基团，含孤对电子，与生色团相连通过 p-π 共轭使吸收峰红移、吸收强度增大；<br/>
+        区别：生色团自身能吸收，助色团主要起修饰吸收行为的作用。
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="p lvl2 hang2">（3）<strong>计算题（给出标准过程）</strong></div>
+
+      <div class="p lvl3 hang3">① 已知某药物摩尔质量 280 g/mol，用 1 cm 吸收池在最大吸收波长处测得浓度 20 μg/mL 溶液吸光度 0.560，计算摩尔吸光系数 ε。</div>
+      <div class="p lvl3 hang3">② <strong>解：</strong></div>
+
+      <div class="p lvl4 hang4">a. 浓度换算（g/mL → mol/L）：</div>
+      <div class="formula lvl4">c = (20×10^-6 g/mL × 1000 mL/L) / (280 g/mol) ≈ 7.14×10^-5 mol/L</div>
+
+      <div class="p lvl4 hang4">b. 代入 A = εbc：</div>
+      <div class="formula lvl4">ε = A/(bc) = 0.560 / (1 × 7.14×10^-5) ≈ 7.84×10^3 L·mol^-1·cm^-1</div>
+    </section>
+
+    <!-- 第七章 -->
+    <section class="chapter">
+      <h1>第七章｜拉曼光谱分析技术（理解+背诵版｜按指定排序等级输出）</h1>
+
+      <div class="note">
+        <div>排序等级：<strong>一、二、三…… →（1）（2）…… →①②③…… →a. b. c. →-</strong></div>
+        <div>说明：内容整合自教材段落 + 精简背诵版与例题；并加入少量 <strong>【补充】</strong> 用于理解与防错。</div>
+      </div>
+
+      <div class="lvl1-title">一、需掌握</div>
+
+      <div class="p lvl2 hang2">（1）<strong>拉曼光谱的基本原理</strong></div>
+      <div class="p lvl3 hang3">① 本质：拉曼光谱（Raman spectroscopy）是分子的<strong>散射光谱</strong>，基于拉曼散射效应；反映分子<strong>振动/转动能级差</strong>信息。</div>
+      <div class="p lvl3 hang3">② 光的散射现象：单色光照射样品后，除吸收外，大部分透射，少部分因光子与分子相互碰撞而向各方向散射。</div>
+      <div class="p lvl3 hang3">③ <strong>散射类型</strong>：</div>
+      <div class="p lvl4 hang4">a. 瑞利散射（Rayleigh scattering）：弹性碰撞，无能量交换；散射光频率与入射光相同；强度最高。</div>
+      <div class="p lvl4 hang4">b. 拉曼散射（Raman scattering）：非弹性碰撞，有能量交换；散射光频率与入射光不同；强度很弱（约为瑞利散射的 10<sup>-6</sup>～10<sup>-8</sup>）。</div>
+
+      <div class="p lvl3 hang3">④ <strong>拉曼散射产生（虚态模型）</strong>：分子吸收入射光子能量 hν 后跃迁到受激虚态（准激发态），很快返回：</div>
+      <div class="p lvl4 hang4">a. 返回原能级 → 瑞利散射。</div>
+      <div class="p lvl4 hang4">b. 返回电子基态其他振动能级 → 拉曼散射。</div>
+
+      <div class="p lvl3 hang3">⑤ <strong>拉曼散射线</strong>：</div>
+      <div class="p lvl4 hang4">a. 斯托克斯线（Stokes line）：分子回到更高振动能级，散射光子能量 hν-ΔE，频率低于入射光；常温下强度大，拉曼谱通常主要观察斯托克斯线。</div>
+      <div class="p lvl4 hang4">b. 反斯托克斯线（anti-Stokes line）：分子回到更低振动能级，散射光子能量 hν+ΔE，频率高于入射光；常温强度低，升温后反斯托克斯增强、斯托克斯减弱。</div>
+
+      <div class="p lvl3 hang3">⑥ <strong>拉曼位移（Δν）</strong>：散射光与入射光的频率差，是拉曼定性依据：</div>
+      <div class="p lvl4 hang4">a. 定义式：Δν = ν<sub>0</sub> − ν<sub>R</sub>。</div>
+      <div class="p lvl4 hang4">b. 特性：拉曼线频率随入射光变化而变化，但<strong>拉曼位移与入射光频率/波长无关</strong>，仅由分子结构（振动/转动能级）决定。</div>
+      <div class="p lvl4 hang4">c. 范围：拉曼位移一般为 <strong>25～4000 cm<sup>-1</sup></strong>。</div>
+
+      <div class="p lvl3 hang3">⑦ <strong>活性条件（选择定则核心）</strong>：分子振动过程中<strong>极化率改变</strong>才产生拉曼散射：</div>
+      <div class="p lvl4 hang4">a. 诱导偶极矩：P = αE。</div>
+      <div class="p lvl4 hang4">b. 极化率 α 改变 → 拉曼活性振动；α 不变 → 拉曼非活性振动。</div>
+
+      <div class="p dash hangD">- <strong>【补充】</strong>入射光能量选择：需远大于振动跃迁能量且小于电子跃迁能量，常用可见光/近红外激光激发。</div>
+
+      <div class="sep"></div>
+
+      <div class="p lvl2 hang2">（2）<strong>拉曼光谱与红外光谱的关系</strong></div>
+      <div class="p lvl3 hang3">① <strong>相同点</strong>：</div>
+      <div class="p lvl4 hang4">a. 均属分子振动光谱，检测分子振动/转动能级跃迁，可用于结构定性鉴别。</div>
+      <div class="p lvl4 hang4">b. 同一分子振动能级确定，二者特征峰位置基本对应；功能团/化学键的拉曼位移与红外吸收波数一致，解析方法相似。</div>
+
+      <div class="p lvl3 hang3">② <strong>核心区别（最常考）</strong>：</div>
+      <div class="p lvl4 hang4">a. 产生机制：红外是<strong>吸收光谱</strong>（检测吸收）；拉曼是<strong>散射光谱</strong>（检测位移）。</div>
+      <div class="p lvl4 hang4">b. 选律：红外活性＝振动时<strong>偶极矩变化</strong>；拉曼活性＝振动时<strong>极化率变化</strong>。</div>
+      <div class="p lvl4 hang4">c. 响应基团：红外对极性基团（C=O、O–H、N–H）强；拉曼对非极性/对称基团（C=C、C≡C、S–S、C–C）强。</div>
+      <div class="p lvl4 hang4">d. 水干扰：红外受水强吸收影响大；拉曼水散射弱，适合水溶液/生物样品。</div>
+      <div class="p lvl4 hang4">e. 制样：红外常需制样；拉曼制样简单、常可无损检测，可透过玻璃测量。</div>
+
+      <div class="p lvl3 hang3">③ <strong>互补规则（互斥定则）</strong>：</div>
+      <div class="p lvl4 hang4">a. 有对称中心分子：红外活性振动→拉曼非活性；拉曼活性振动→红外非活性（完全互补）。</div>
+      <div class="p lvl4 hang4">b. 无对称中心分子：同一振动可能同时具有红外与拉曼活性。</div>
+
+      <div class="p lvl3 hang3">④ <strong>互补举例（教材原例）</strong>：</div>
+      <div class="p lvl4 hang4">a. 1,4-二氧杂环己烷：1220 cm<sup>-1</sup> 处强拉曼而无红外吸收；620 cm<sup>-1</sup> 仅有红外吸收而无拉曼信号。</div>
+      <div class="p lvl4 hang4">b. 戊烯-2：C=C 伸缩振动 1675 cm<sup>-1</sup> 为强拉曼谱带，而红外无吸收峰。</div>
+
+      <div class="sep"></div>
+
+      <div class="p lvl2 hang2">（3）<strong>拉曼光谱的特点</strong></div>
+      <div class="p lvl3 hang3">① <strong>优点（背诵句）</strong>：快速、准确；通常不破坏样品（固体/半固体/液体/气体）；样品制备简单甚至不需制备；分析速度快（几秒到几分钟）；谱带多在可见/近红外，可与光纤联用；可透过玻璃/塑料等透明介质测量。</div>
+      <div class="p lvl3 hang3">② 典型优势：水的拉曼散射弱 → 适合水溶液、生物样品、液体制剂直接检测。</div>
+      <div class="p lvl3 hang3">③ 适用性强：容器限制少，适合密封/有毒样品；可原位/在体分析（与光纤/显微系统结合）。</div>
+      <div class="p lvl3 hang3">④ 局限：拉曼散射本底信号极弱；易受样品荧光干扰；仪器成本较高于常规红外。</div>
+      <div class="p dash hangD">- <strong>【补充】</strong>减弱荧光常用思路：用较长波长激发（如 785 nm 或 1064 nm）并在信号强度/检测器响应间平衡以获得最佳 S/N；固体样品可光致漂白。</div>
+
+      <div class="lvl1-title">二、需熟悉</div>
+
+      <div class="p lvl2 hang2">（1）<strong>拉曼光谱的应用</strong></div>
+      <div class="p lvl3 hang3">① <strong>定性鉴别</strong>：同条件下供试品与对照品拉曼谱比对，光谱相同则为同一化合物。</div>
+      <div class="p lvl4 hang4">a. 多晶固体晶型不同可致谱图不同；可参照红外鉴别相关处理。</div>
+      <div class="p lvl4 hang4">b. 光谱形状与仪器型号/性能、激发波长、样品状态、吸水程度等相关，比对需考虑影响。</div>
+
+      <div class="p lvl3 hang3">② <strong>含量测定</strong>：拉曼谱带强度与浓度关系遵守比尔定律形式：I<sub>V</sub> = KLCI<sub>0</sub>。</div>
+
+      <div class="p lvl3 hang3">③ <strong>影响定量测定的主要因素（最主要）</strong>：</div>
+      <div class="p lvl4 hang4">a. 荧光：典型倾斜宽背景→基线偏离、S/N下降；痕量荧光杂质也可显著降低拉曼信号。</div>
+      <div class="p lvl4 hang4">b. 热效应：可能导致熔化、晶型转变、烧灼；可减少激光通量、移动样品/激光、改善热传导等。</div>
+      <div class="p lvl4 hang4">c. 基质/样品自身吸收：会削弱拉曼信号；总体影响通常小于近红外光谱。</div>
+
+      <div class="p lvl3 hang3">④ <strong>信号波动与内标法</strong>：绝对拉曼强度难准确测量；常用内标法抵消变异。</div>
+      <div class="p lvl4 hang4">a. 内标要求：化学稳定、不与样品反应；内标峰与待测峰互不干扰；内标纯且不含干扰。</div>
+      <div class="p lvl4 hang4">b. 内标例：非水溶液常用四氯化碳（459 cm<sup>-1</sup>）；水溶液常用硝酸根（1050 cm<sup>-1</sup>）和高氯酸根；固体可选样品某峰作自身内标。</div>
+
+      <div class="p lvl3 hang3">⑤ <strong>应用领域</strong>：药物定性鉴别/真伪筛查；多晶型分析；制剂定量；中药指纹；生物医学原位检测；材料/刑侦/文物/环境等。</div>
+
+      <div class="sep"></div>
+
+      <div class="p lvl2 hang2">（2）<strong>拉曼光谱仪</strong></div>
+      <div class="p lvl3 hang3">① 仪器类型：傅里叶变换拉曼光谱仪（FT-Raman）与色散型拉曼光谱仪。</div>
+      <div class="p lvl3 hang3">② 现代拉曼仪基本组成：激光光源、样品装置、滤光系统、光波处理系统（单色器或干涉仪）、检测器。</div>
+      <div class="p lvl3 hang3">③ 激光光源（教材列举）：Ar<sup>+</sup>（488.0/514.5 nm）、Kr<sup>+</sup>（568.2 nm）、He–Ne（632.8 nm）、红宝石（694.0 nm）等。</div>
+      <div class="p lvl3 hang3">④ 样品装置：光学界面/显微镜/光纤探针/样品室；选择依据样品状态体积、测量速度、激光安全、谱图质量等。</div>
+      <div class="p lvl3 hang3">⑤ 滤光系统：瑞利光比拉曼信号强几个数量级，必须滤除（陷波滤波器常用）；并需防外辐射源影响。</div>
+      <div class="p lvl3 hang3">⑥ <strong>检测器</strong>：</div>
+      <div class="p lvl4 hang4">a. 色散仪器常用硅 CCD（低噪声快速全谱扫描，常与 785 nm 二极管激光器配合）。</div>
+      <div class="p lvl4 hang4">b. FT 仪器常用锗或 InGaAs 检测器配 Nd:YAG 1064 nm 激光器。</div>
+
+      <div class="sep"></div>
+
+      <div class="p lvl2 hang2">（3）<strong>表面增强拉曼光谱（SERS）</strong></div>
+      <div class="p lvl3 hang3">① 定义：分子吸附在粗糙贵金属纳米结构（金/银/铜）表面时，拉曼散射强度可增强 <strong>10<sup>6</sup>～10<sup>14</sup></strong> 倍。</div>
+      <div class="p lvl3 hang3">② <strong>增强机制</strong>：</div>
+      <div class="p lvl4 hang4">a. 电磁增强（主要）：局域表面等离子体共振→强局域电场→增强拉曼信号。</div>
+      <div class="p lvl4 hang4">b. 化学增强（次要）：分子与金属表面电荷转移→改变极化率→额外增强。</div>
+      <div class="p lvl3 hang3">③ 特点：灵敏度极高（可单分子）；保留拉曼无损、水干扰小；需制备特异性 SERS 基底。</div>
+      <div class="p lvl3 hang3">④ 应用：药物痕量杂质、食品安全残留、生物传感/活体检测、环境痕量污染物、法医微量物证鉴定。</div>
+
+      <div class="lvl1-title">三、必背公式</div>
+
+      <div class="p lvl2 hang2">（1）诱导偶极矩：</div>
+      <div class="formula lvl2">P = αE</div>
+
+      <div class="p lvl2 hang2">（2）拉曼位移：</div>
+      <div class="formula lvl2">Δν = ν<sub>0</sub> − ν<sub>R</sub></div>
+
+      <div class="p lvl2 hang2">（3）拉曼定量比尔定律形式：</div>
+      <div class="formula lvl2">I<sub>V</sub> = KLCI<sub>0</sub></div>
+
+      <div class="lvl1-title">四、典型例题（含答案解析）（按你原稿原样保留）</div>
+
+      <div class="p lvl2 hang2">（1）<strong>选择题</strong></div>
+
+      <div class="p lvl3 hang3">
+        ① 拉曼光谱的定性分析依据是（  ）
+        <div class="options">
+          <div class="opt">A. 散射光的绝对波长</div>
+          <div class="opt">B. 拉曼位移</div>
+          <div class="opt">C. 入射光的频率</div>
+          <div class="opt">D. 吸光度大小</div>
+        </div>
+        <div class="qa">答案：<strong>B</strong></div>
+        <div class="qa">解析：拉曼位移是散射光与入射光的频率差，仅由分子的振动能级差决定，与入射光波长无关，是拉曼光谱定性的核心依据。</div>
+      </div>
+
+      <div class="p lvl3 hang3">
+        ② 下列基团中，拉曼光谱响应最强的是（  ）
+        <div class="options">
+          <div class="opt">A. O-H</div>
+          <div class="opt">B. C=O</div>
+          <div class="opt">C. C≡C</div>
+          <div class="opt">D. N-H</div>
+        </div>
+        <div class="qa">答案：<strong>C</strong></div>
+        <div class="qa">解析：拉曼活性对应振动时极化率变化大的基团，非极性、对称的 C≡C 键拉曼信号强；极性的 O-H、C=O、N-H 红外响应强，拉曼响应弱。</div>
+      </div>
+
+      <div class="p lvl3 hang3">
+        ③ 表面增强拉曼光谱的主要增强基底材料是（  ）
+        <div class="options">
+          <div class="opt">A. 石英玻璃</div>
+          <div class="opt">B. 贵金属纳米材料（金、银、铜）</div>
+          <div class="opt">C. 溴化钾</div>
+          <div class="opt">D. 金刚石</div>
+        </div>
+        <div class="qa">答案：<strong>B</strong></div>
+        <div class="qa">解析：SERS 的核心是粗糙的贵金属纳米结构表面，通过局域表面等离子体共振产生电磁增强，金、银、铜是最常用的基底材料。</div>
+      </div>
+
+      <div class="p lvl3 hang3">
+        ④ 拉曼光谱与红外光谱相比，最突出的优势是（  ）
+        <div class="options">
+          <div class="opt">A. 仪器成本更低</div>
+          <div class="opt">B. 信号强度更高</div>
+          <div class="opt">C. 可直接检测水溶液样品</div>
+          <div class="opt">D. 分辨率更高</div>
+        </div>
+        <div class="qa">答案：<strong>C</strong></div>
+        <div class="qa">解析：水的拉曼散射极弱，而水有强红外吸收，因此拉曼光谱可直接检测水溶液、生物液体制剂，这是其相比红外的核心优势之一。</div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="p lvl2 hang2">（2）<strong>简答题</strong></div>
+
+      <div class="p lvl3 hang3">
+        ① 简述拉曼光谱与红外光谱的联系与区别。<br/>
+        <strong>参考答案：</strong><br/>
+        联系：二者均属于分子振动光谱，反映分子振动能级信息，均可用于分子结构鉴定；同一分子的特征峰频率位置基本对应，光谱信息具有互补性。<br/>
+        区别：① 产生机制不同：红外是吸收光谱，源于分子偶极矩变化；拉曼是散射光谱，源于分子极化率变化。② 适用基团不同：极性基团红外响应强，非极性对称基团拉曼响应强。③ 水干扰不同：红外受水吸收干扰大，拉曼水干扰小。④ 制样不同：红外常需制样，拉曼多可直接无损检测。
+      </div>
+
+      <div class="p lvl3 hang3">
+        ② 简述表面增强拉曼光谱的基本原理与特点。<br/>
+        <strong>参考答案：</strong><br/>
+        基本原理：待测分子吸附在粗糙贵金属纳米结构表面时，通过局域表面等离子体共振产生的强局域电场（电磁增强，主因），以及分子与金属间的电荷转移作用（化学增强，次因），使拉曼散射信号大幅增强，增强因子可达 10<sup>6</sup>～10<sup>14</sup>。<br/>
+        特点：灵敏度极高，可实现单分子级痕量检测；保留拉曼光谱无损、水干扰小的优势；需制备对应基底，适用于超痕量样品分析。
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
